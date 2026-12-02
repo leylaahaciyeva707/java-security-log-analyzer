@@ -13,5 +13,6 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - run: javac *.java
-      - run: java AnalyzerTest
+      - run: mkdir -p out
+      - run: javac -d out *.java
+      - run: java -cp out com.leyla.securitylog.AnalyzerTest
