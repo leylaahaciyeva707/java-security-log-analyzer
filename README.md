@@ -1,31 +1,43 @@
 # Java Security Log Analyzer
 
-A dependency-free Java 17 command-line application that analyzes authentication events in a simple, documented log format and flags repeated failed logins by source IP.
+**A dependency-free Java 17 CLI for offline authentication-log triage.**
+
+![Java](https://img.shields.io/badge/Java-17%2B-orange?logo=openjdk&logoColor=white) ![Blue Team](https://img.shields.io/badge/Focus-Blue%20Team-167D5A) ![License](https://img.shields.io/badge/License-MIT-blue)
+
+## Overview
+Reads structured authentication events, validates source IP addresses, summarizes successful and failed logins, and highlights sources reaching a configurable failed-login threshold. It analyzes local files only; it does not connect to remote systems.
 
 ## Features
-- Parses `FAILED` and `SUCCESS` authentication records
+- Parses FAILED and SUCCESS authentication records
 - Validates IPv4 and IPv6 addresses
-- Configurable alert threshold
-- Summary by source IP
-- Clear handling of malformed records
-- JUnit-free self-contained test harness to keep the project dependency-free
+- Groups failed attempts by source IP
+- Configurable alert threshold and malformed-record handling
+- Dependency-free self-contained test harness
 
-## Input format
+## Example input
 ```text
 2026-12-02T10:00:00Z FAILED username=admin ip=203.0.113.10
 2026-12-02T10:01:00Z SUCCESS username=analyst ip=198.51.100.7
 ```
 
+These are reserved documentation addresses.
+
 ## Build and run
 ```bash
-javac -d out src/main/java/com/leyla/securitylog/*.java
-java -cp out com.leyla.securitylog.Main examples/auth.log 3
+javac *.java
+java Main auth.log 3
 ```
 
-## Run tests
+## Tests
 ```bash
-javac -d out src/main/java/com/leyla/securitylog/*.java src/test/java/com/leyla/securitylog/*.java
-java -cp out com.leyla.securitylog.AnalyzerTest
+javac *.java
+java AnalyzerTest
 ```
 
-Only analyze logs you are authorized to access. This project performs offline analysis and does not connect to remote hosts.
+Requires JDK 17+. Source files are stored in the repository root.
+
+## Responsible use
+Analyze only log files you are authorized to access. Alerts are investigation leads, not proof of compromise.
+
+## License
+MIT. See LICENSE.
